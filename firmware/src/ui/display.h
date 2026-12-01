@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // The handheld's screen and touch panel (docs/handheld-proto.md §4) for LVGL:
 // ILI9341 240×320, used in landscape (320×240), on its own SPI bus, backlight PWM, XPT2046 resistive touch
 // on the same bus. Nothing here runs without LCD_CS (the plain Mava board).

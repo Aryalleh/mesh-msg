@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
+
 // Package relayclient talks to relay servers: plain client uploads and
 // mailbox fetches, gateway sessions, and federation/bridge sync. Each client
 // can use its own network path (direct, SOCKS5/HTTP proxy such as a VPN

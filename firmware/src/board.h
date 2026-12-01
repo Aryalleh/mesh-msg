@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Board glue for the Mava handheld (docs/board.md, docs/handheld-proto.md):
 // ESP32-S3-N16R8, SX1262, ILI9341 + touch, WM8960, and the keyboard module
 // (RP2040, firmware/keyboard) on I2C. Pins: build flags in platformio.ini.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // aes_ctr() on the board: mbedtls (hardware AES on the ESP32-S3). The host
 // tests provide their own (test/meshtastic_test.cpp, OpenSSL).
 #if defined(ESP_PLATFORM)

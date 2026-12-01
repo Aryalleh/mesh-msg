@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Identity keys (docs/protocol.md §1), mirroring core/identity: an X25519 key
 // for encryption and an Ed25519 key for signatures. A node uses its own
 // identity only to sign its announces; it never decrypts user traffic.

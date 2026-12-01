@@ -2173,3 +2173,16 @@ Android "Hamyar" screen (not built). No code change in this repo.
   leaders: counts + members separated first with a call button).
 - Status: Go build + tests green; Android `lintDebug testDebugUnitTest assembleDebug` green locally 2026-11-23 (92 unit
   tests, SDK in ~/android-sdk, existing meshcore.aar). Not run on phones yet.
+
+
+### 2026-12-01 — copyright headers, NOTICE and AGENTS.md
+- All first-party source files (Go, Kotlin, Java, C/C++, JS/TS, HTML/CSS, shell, Python) got a three-line header
+  (`SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0`, `Copyright (c) 2026 Aryalleh`, `Required Notice` + provenance
+  id). Skipped: minified files, files that already carry a notice, `.claude/`, `.github/`, vendored/build dirs.
+- New `NOTICE` (Required Notice, provenance id) and `AGENTS.md` (rules for AI assistants: noncommercial use incl.
+  running and modifying is fine; do not remove notices; commercial use needs a license). `CLAUDE.md` got one pointer line.
+- Same change was rolled out to the other repos under github.com/Aryalleh; this commit has no Claude attribution line.
+- Checks: `gofmt -e` parses all 185 changed Go files; `make -C firmware test` green. `go build ./... && go test ./...`
+  NOT run (go.mod needs go >= 1.26, this container has 1.24.7 and cannot download the toolchain). Android build NOT run
+  (comment-only changes in `android/`).
+- Next: unchanged (see "Next step"). Run the Go and Android checks once in a container with go 1.26 and the SDK.

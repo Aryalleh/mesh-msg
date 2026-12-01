@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // The board's sounds and microphone, apart from any hardware (docs/screen.md
 // "Audio"): a synth renders the UI's sounds (message chime, key click, test
 // tone, ring) as 16 kHz mono signed 16-bit PCM in 10 ms frames (calls use

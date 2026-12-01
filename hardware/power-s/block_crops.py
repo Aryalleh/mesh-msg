@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+# Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 """block_crops.py -- one full-size picture per block, for the visual pass.
 
     python block_crops.py <root.kicad_sch> <outdir> [--serve 8760]

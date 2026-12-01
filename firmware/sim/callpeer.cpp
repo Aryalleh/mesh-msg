@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // A board call peer on the host: the firmware's call manager (lib/meshcall)
 // with real UDP sockets, driven over stdin/stdout. core/call's
 // TestBoardPeer runs it against the Go phone code (signals over the pipes,

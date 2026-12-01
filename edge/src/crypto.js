@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Crypto for the edge relay: SHA-2 and HMAC from WebCrypto; Ed25519 from
 // WebCrypto when the runtime has it, else in JavaScript (BigInt); X25519 and
 // ChaCha20-Poly1305 in JavaScript (only the admin panel's login code needs

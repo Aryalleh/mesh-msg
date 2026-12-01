@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Opens trip location reports in the leader's browser (docs/trip.md): the
 // relay hands over the encrypted packets, the map key never leaves this page.
 // X25519 (RFC 7748), ChaCha20-Poly1305 (RFC 8439), Noise_X_25519_ChaChaPoly_SHA256

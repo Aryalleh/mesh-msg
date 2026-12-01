@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // The board as a peer in the phones' Bluetooth mesh (docs/board.md §4,
 // android/app/.../ble/BleProto.kt): phones find the board like another phone
 // and connect to it (it advertises the lowest session ID, so it is always

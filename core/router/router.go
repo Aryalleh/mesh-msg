@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
+
 // Package router implements the store-and-forward routing rules of
 // docs/protocol.md §6. It knows nothing about Bluetooth, LoRa or HTTP: those
 // are Links registered by the host (Android, desktop, simulator).

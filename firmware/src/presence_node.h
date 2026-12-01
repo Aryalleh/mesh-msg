@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Hamyar presence on the board (docs/presence.md): when switched on in the setup panel (/presence) with the node
 // id, key and report URL from the university's Hamyar admin (حضور و نودها → مکان‌ها و نودها), the board
 //  - adds a beacon to its Bluetooth advert (alternating with the mesh advert every second) that the Hamyar app hears,

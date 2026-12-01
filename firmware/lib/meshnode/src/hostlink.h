@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Node ↔ host (phone over BLE, PC over USB) byte stream, mirroring
 // core/hostlink: COBS( kind | len(2) | payload | crc16(2) ) 0x00.
 // Also the config TLVs, the status block and the region / preset tables.

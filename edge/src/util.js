@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Byte helpers and the relay's binary codecs (core/packet frames, core/wire
 // gateway and sync bodies). Plain functions: the build joins every module
 // into one script, so names are unique across src/.

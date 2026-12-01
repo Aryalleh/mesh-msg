@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+# Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 """Writes lib/rails.kicad_sym: one global power port per rail of this board,
 copied from KiCad's own power:VCC so they behave exactly like stock ports.
 A power port's net is its name, so each rail needs its own symbol."""

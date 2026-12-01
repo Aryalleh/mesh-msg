@@ -26,3 +26,5 @@
 - If `android/` or `mobile/` changed: `scripts/build-android-core.sh` then
   `cd android && ./gradlew lintMavaDebug lintHamyarDebug testMavaDebugUnitTest assembleMavaDebug assembleHamyarDebug`
   (two apps: flavor `mava` and flavor `hamyar`, docs/hamyar-app.md; see PROGRESS.md for the toolchain).
+
+Also follow the copyright and license rules in `AGENTS.md`.

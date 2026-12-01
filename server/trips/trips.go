@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
+
 // Package trips keeps the trip a relay runs (docs/trip.md): one signed trip
 // card, served to members at GET /v1/trip, set and ended by the relay's
 // admins who lead the trip (PUT / DELETE /v1/trip, signed by their account).

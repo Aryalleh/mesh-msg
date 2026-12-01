@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
+
 // Package announce builds and verifies the signed control packets that relays,
 // bridges and LoRa nodes can check without decrypting anything:
 // ANNOUNCE ("this identity exists") and RECEIPT ("this packet was delivered").

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+# Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 """The Mava blueprint: one poster of the whole project — networks, protocol, Bluetooth,
 LoRa on Meshtastic, the board, the handheld and its keyboard module, software, security
 and release — drawn in the project's violet blueprint style (docs/design.md).

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Small SHA-256 (FIPS 180-4) for destination hashes and receipt IDs.
 // Monocypher has no SHA-256, and the protocol fixes it for those two uses.
 #pragma once

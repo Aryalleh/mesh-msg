@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Screen mirror (docs/screen.md): the handheld's screen on a phone over the
 // host link. The board keeps a copy of the 320×240 RGB565 frame (240×320
 // when the board's Settings turn the screen to portrait: set_size); LVGL's

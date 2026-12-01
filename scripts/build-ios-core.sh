@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+# Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 # Builds the Go core for iPhone: mobile/ (package meshcore) → ios/Frameworks/Meshcore.xcframework
 # Needs macOS with Xcode and Go. Then: cd ios && xcodegen && open Mava.xcodeproj
 set -euo pipefail

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Mava in the browser (docs/web-access.md): the UI around window.mava, the
 // Go client compiled to WebAssembly (web/cmd/webclient). Served by a Mava
 // board at /app/; the board is the link to LoRa and the local mesh, relays

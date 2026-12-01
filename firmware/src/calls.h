@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Voice calls on the board (docs/calls.md, "The board"): lib/meshcall's call
 // manager in its own task with a UDP socket on Wi-Fi (or the hotspot),
 // Opus at 16 kHz in 20 ms frames, signals as content type 7 through the

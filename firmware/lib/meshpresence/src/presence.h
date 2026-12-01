@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Hamyar presence (Hamyar docs/presence.md, protocol v1): a Mava node in a dorm, building or classroom
 //  - advertises a beacon that phones with the Hamyar app hear (phone hears node), and
 //  - collects the tokens phones advertise and posts them, signed, to the university (node hears phone).

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // On-screen (touch) keyboard layouts for the handheld (docs/handheld-proto.md §8):
 // Persian (ISIRI 9147 order, 32 letters on three rows), Latin QWERTY lower /
 // upper, and symbols (Persian or Latin digits). The UI shows a page as an

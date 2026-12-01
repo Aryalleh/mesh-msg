@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Federation from the edge (relayclient.SyncOnce in Go): on a schedule, pull
 // what each peer relay has and push what we have. Pushing needs the peer's
 // sync token (we don't spend CPU on proof of work); without one, the peer

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // The handheld's own messaging client (docs/handheld-proto.md §8): a user
 // identity, contacts and conversations on the device, speaking the same
 // protocol as the apps (docs/protocol.md): DATA end-to-end encrypted with

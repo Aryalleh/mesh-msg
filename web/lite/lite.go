@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
+
 // Package lite is the browser's messaging client (docs/web-access.md): the
 // Mava core's identity, end-to-end encryption, message, announce and receipt
 // code, without the SQL databases of core/node, so it compiles to

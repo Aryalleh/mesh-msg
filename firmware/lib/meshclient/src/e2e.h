@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // End-to-end encryption of DATA bodies (docs/protocol.md §3), byte-identical
 // to core/e2e (Go): Noise_K_25519_ChaChaPoly_SHA256 to a known contact,
 // Noise_X_25519_ChaChaPoly_SHA256 at first contact (the sender's Ed25519 key

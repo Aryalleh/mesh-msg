@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // meshnode-sim: runs N real firmware nodes (node::Node: router, MAC, store,
 // host link) on a simulated LoRa radio, in real time on a Linux host. Each
 // node's host link is a pseudo-terminal, so meshd attaches to a simulated

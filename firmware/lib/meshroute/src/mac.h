@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // LoRa MAC (docs/firmware.md §2a "Airtime budget", §4, §5), mirroring the
 // radio model of sim/lora.go: exact time-on-air, a sliding one-hour
 // duty-cycle budget with a cap on announce airtime, a priority queue, and

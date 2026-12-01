@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// Copyright (c) 2026 Aryalleh (https://github.com/Aryalleh)
+// Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 // Meshtastic backbone (docs/board.md §3): Mava packets cross LoRa as the
 // payload of Meshtastic private-app messages, so existing Meshtastic nodes
 // repeat Mava traffic without being able to read it (it is end-to-end
