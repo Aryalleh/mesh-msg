@@ -6,6 +6,20 @@
     <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
 
     <application>
+        <!-- Lint (ForegroundServiceType) looks only at this flavor manifest, not the merged one, so the services that
+             call startForeground() are repeated here with the same attributes as in src/main (the merger folds them). -->
+        <service
+            android:name="org.meshmsg.app.service.MeshService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <service
+            android:name="org.meshmsg.app.service.CallService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <service
+            android:name="org.meshmsg.app.service.TripService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
         <service
             android:name="org.meshmsg.app.hamyar.CardHceService"
             android:exported="true"

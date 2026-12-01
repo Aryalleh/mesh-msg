@@ -2209,3 +2209,12 @@ Android "Hamyar" screen (not built). No code change in this repo.
   The three `<service>` entries now use the full class names (`org.meshmsg.app.service.X`, same classes at runtime).
   Not built locally (no Android SDK here); CI is the check. If it still fails, add `tools:ignore="ForegroundServiceType"`.
 - Next: unchanged (see "Next step").
+
+
+### 2026-12-01 — Hamyar lint, second attempt
+- Full class names did not help (b995981 kept, harmless). New explanation: only the Hamyar flavor has its own
+  `src/hamyar/AndroidManifest.xml` (Mava has none), and lint's ForegroundServiceType check reads that flavor manifest
+  instead of the merged one, so it never sees the three services. They are now repeated in `src/hamyar/AndroidManifest.xml`
+  with the same attributes as in `src/main` (the manifest merger folds identical entries). Not built locally; CI is the check.
+  If it still fails: `@SuppressLint("ForegroundServiceType")` at the three `startForeground` calls.
+- Next: unchanged (see "Next step").
