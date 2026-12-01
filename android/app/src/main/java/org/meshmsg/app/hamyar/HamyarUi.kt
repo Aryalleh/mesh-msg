@@ -3,12 +3,12 @@
 // Required Notice: keep this header in all copies. Noncommercial use only; see LICENSE and NOTICE. [id: 2aefc1dc-32b4-4cd8-b686-cc0f162fb19c]
 package org.meshmsg.app.hamyar
 
-import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.nfc.NfcAdapter
 import android.nfc.tech.IsoDep
 import android.util.LruCache
+import androidx.activity.compose.LocalActivity
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
@@ -288,7 +288,7 @@ fun QrScanner(modifier: Modifier, onCode: (String) -> Unit) {
  */
 @Composable
 fun NfcCardReader(onCode: (String?) -> Unit): Boolean {
-    val activity = LocalContext.current as? Activity ?: return false
+    val activity = LocalActivity.current ?: return false
     val adapter = remember { NfcAdapter.getDefaultAdapter(activity) }
     val emit by rememberUpdatedState(onCode)
     if (adapter == null || !adapter.isEnabled) return false

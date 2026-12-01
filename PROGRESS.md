@@ -2186,3 +2186,17 @@ Android "Hamyar" screen (not built). No code change in this repo.
   NOT run (go.mod needs go >= 1.26, this container has 1.24.7 and cannot download the toolchain). Android build NOT run
   (comment-only changes in `android/`).
 - Next: unchanged (see "Next step"). Run the Go and Android checks once in a container with go 1.26 and the SDK.
+
+
+### 2026-12-01 — CI repair after the header commit
+- `edge/dist/{cloudflare,arvan}.js` regenerated with `node edge/build.mjs` (they embed the edge sources, which got the
+  copyright header in 6ca8124, so `node edge/build.mjs --check` in CI failed). `--check` and the 5 edge tests pass locally.
+- Android lint (`lintMavaDebug`, failing since d0706b6, not caused by the header commit): `NfcCardReader` in
+  `hamyar/HamyarUi.kt` now uses `androidx.activity.compose.LocalActivity` (activity-compose 1.10.1) instead of casting
+  `LocalContext.current` to `Activity` (lint rule ContextCastToActivity). Not built locally (no Android SDK in this
+  container); CI is the check.
+- Still red, not touched: `Firmware build (Mava board, mava_handheld_s3)` fails with `mbedtls/sha256.h: No such file`
+  (src/net.cpp:19) because its PlatformIO cache expired and `platform = espressif32` is unpinned, so CI fetched the
+  newest platform; the `_v1` env still restores an old cache and passes. Fix idea: pin `platform = espressif32@<version>`
+  to the version the cache was built with. iOS job failed only because no macOS runner was available (rerun).
+- Next: unchanged (see "Next step").
