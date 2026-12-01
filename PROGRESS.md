@@ -2200,3 +2200,12 @@ Android "Hamyar" screen (not built). No code change in this repo.
   newest platform; the `_v1` env still restores an old cache and passes. Fix idea: pin `platform = espressif32@<version>`
   to the version the cache was built with. iOS job failed only because no macOS runner was available (rerun).
 - Next: unchanged (see "Next step").
+
+
+### 2026-12-01 — Hamyar lint: foreground services by full class name
+- After the Mava lint error was fixed, `lintHamyarDebug` failed with 3 `ForegroundServiceType` errors (MeshService,
+  CallService, TripService) although `src/main/AndroidManifest.xml` sets `foregroundServiceType`. Likely cause: lint
+  resolves the relative names (`.service.X`) against the flavor's applicationId (`ir.hamyared.app`) and misses them.
+  The three `<service>` entries now use the full class names (`org.meshmsg.app.service.X`, same classes at runtime).
+  Not built locally (no Android SDK here); CI is the check. If it still fails, add `tools:ignore="ForegroundServiceType"`.
+- Next: unchanged (see "Next step").
