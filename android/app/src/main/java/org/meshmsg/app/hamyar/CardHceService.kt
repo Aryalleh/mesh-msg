@@ -9,10 +9,11 @@ import android.os.Bundle
 /**
  * The phone as a student card over NFC (declared only in the Hamyar build's manifest, src/hamyar). A checker's phone
  * selects our AID and gets this moment's code. The phone must be unlocked (res/xml/hamyar_card_apdu.xml).
+ * A phone without a student card answers with a dorm guest's pass valid today, if it holds one (GuestPasses).
  */
 class CardHceService : HostApduService() {
     override fun processCommandApdu(apdu: ByteArray, extras: Bundle?): ByteArray =
-        CardCodes.answer(apdu, HamyarApi(this).cachedCard)
+        CardCodes.answer(apdu, HamyarApi(this).cachedCard) { GuestPasses.nfcCode(this) }
 
     override fun onDeactivated(reason: Int) {}
 }

@@ -82,6 +82,9 @@ private fun cardError(e: String?) = when (e) {
     "bad_code" -> "این کد، کارت همیار نیست"
     "not_checker" -> "شما دسترسی بررسی کارت ندارید"
     "nfc_not_hamyar" -> "این کارت، کارت همیار نیست"
+    "guest_early" -> "دعوت این مهمان هنوز شروع نشده است"
+    "guest_expired" -> "مدت دعوت این مهمان تمام شده است"
+    "guest_revoked" -> "دعوت این مهمان تأیید نشده یا لغو شده است"
     else -> e ?: "خطا"
 }
 
@@ -275,14 +278,20 @@ fun CardCheckScreen(api: HamyarApi, onBack: () -> Unit) {
                         }
                         Column(Modifier.weight(1f)) {
                             Text(if (ok) "✓ معتبر" else "✗ ${cardError(r.error)}", color = if (ok) Hy.emerald700 else Hy.rose700, fontWeight = FontWeight.Black, fontSize = 20.sp)
-                            if (ok) {
+                            if (r.guest && r.name != null) {
+                                Text("مهمان: ${r.name}", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = Hy.ink900)
+                                Text(listOfNotNull(r.field, r.dormitory?.let { "خوابگاه $it" }).joinToString(" · "), fontSize = 12.sp, color = Hy.ink600)
+                                r.host?.let { Text("میزبان: $it", fontSize = 13.sp, color = Hy.ink600) }
+                                r.until?.let { Text("تا ${fa(it)}", fontSize = 13.sp, color = Hy.ink600) }
+                            } else if (ok) {
                                 Text(r.name.orEmpty(), fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = Hy.ink900)
                                 r.studentCode?.let { Text(fa(it), fontSize = 14.sp, color = Hy.ink600) }
                                 Text(listOfNotNull(r.field, r.dormitory?.let { "خوابگاه $it" }).joinToString(" · "), fontSize = 12.sp, color = Hy.ink600)
                             }
                         }
                     }
-                    if (ok) Text("عکس را با چهرهٔ دانشجو مقایسه کنید.", fontSize = 12.sp, color = Hy.emerald700)
+                    if (ok && r.guest) Text("کارت ملی مهمان را با نام بالا مقایسه کنید.", fontSize = 12.sp, color = Hy.emerald700)
+                    else if (ok) Text("عکس را با چهرهٔ دانشجو مقایسه کنید.", fontSize = 12.sp, color = Hy.emerald700)
                 }
             }
             ErrorLine(error)

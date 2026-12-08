@@ -5,9 +5,12 @@ package org.meshmsg.app
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.meshmsg.app.hamyar.CardCodes
+import org.meshmsg.app.hamyar.GuestPasses
 import org.meshmsg.app.hamyar.PresenceCodec
 import org.meshmsg.app.hamyar.StudentCard
 
@@ -33,5 +36,19 @@ class CardCodesTest {
         assertArrayEquals(CardCodes.NOT_FOUND, CardCodes.answer(CardCodes.selectApdu(), card.copy(status = "off")))
         assertNull(CardCodes.parseAnswer(byteArrayOf(0x6A, 0x82.toByte())))
         assertNull(CardCodes.parseAnswer("hello".toByteArray() + CardCodes.OK))
+    }
+
+    /** A dorm guest's pass (worker src/lib/offish.ts): answered over NFC when the phone has no student card. */
+    @Test fun guestPass() {
+        val guest = "HYG1.iribu.7.AbCdEfGhIjKlMnOpQrStUv"
+        assertEquals(guest, CardCodes.parseAnswer(CardCodes.answer(CardCodes.selectApdu(), null) { guest }))
+        // a student card on the phone wins
+        assertEquals("HYC1.iribu.42.60000000.bb470962b343f40bc150", CardCodes.parseAnswer(CardCodes.answer(CardCodes.selectApdu(), card, 60_000_000L * 30) { guest }))
+        assertArrayEquals(CardCodes.NOT_FOUND, CardCodes.answer(CardCodes.selectApdu(), null) { null })
+        assertTrue(CardCodes.isGuestPass("https://iribu-admin.hamyared.ir/guest_pass?c=7.AbCdEfGhIjKlMnOpQrStUv"))
+        assertFalse(CardCodes.isGuestPass("https://evil.example/guest_pass?c=7.x"))
+        assertTrue(GuestPasses.isLink("https://iribu.hamyared.ir/guest/7.pCgcLk5KevkvE2T9ha2ADK5V4QCOiz9jlQ9rdlk33p4"))
+        assertFalse(GuestPasses.isLink("https://evil.example/guest/7.pCgcLk5KevkvE2T9ha2ADK5V4QCOiz9jlQ9rdlk33p4"))
+        assertFalse(GuestPasses.isLink("https://iribu.hamyared.ir.evil.example/guest/7.pCgcLk5KevkvE2T9ha2ADK5V4QCOiz9jlQ9rdlk33p4"))
     }
 }

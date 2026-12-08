@@ -63,7 +63,11 @@ data class StudentCard(
 )
 
 /** POST /v1/card/check. */
-data class CheckedStudent(val ok: Boolean, val error: String?, val name: String?, val studentCode: String?, val field: String?, val dormitory: String?, val photoUrl: String?)
+data class CheckedStudent(
+    val ok: Boolean, val error: String?, val name: String?, val studentCode: String?, val field: String?, val dormitory: String?, val photoUrl: String?,
+    /** A dorm guest's pass (no photo): the host and the last day of the stay. */
+    val guest: Boolean = false, val host: String? = null, val until: String? = null,
+)
 
 data class ClassMeeting(val day: String, val start: Long, val end: Long, val minutes: Int, val status: String, val live: Boolean)
 data class ClassInfo(
@@ -208,6 +212,10 @@ suspend fun HamyarApi.checkCard(code: String, via: String, place: String?): Chec
         call("POST", "/v1/card/check", JSONObject().put("code", code).put("via", via).put("place", place ?: ""))
     } catch (e: HamyarError) {
         if (e.http == 400) return CheckedStudent(false, e.code, null, null, null, null, null) else throw e
+    }
+    r.optJSONObject("guest")?.let { g ->
+        val host = listOfNotNull(g.str("host"), g.str("host_code")?.let(::fa)).joinToString(" · ")
+        return CheckedStudent(r.optBoolean("ok"), r.str("error"), g.str("name"), null, g.str("gender"), g.str("dormitory"), null, true, host, g.str("end_jalali"))
     }
     val s = r.optJSONObject("student")
     return CheckedStudent(r.optBoolean("ok"), r.str("error"), s?.optString("name"), s?.str("student_code"), s?.str("field_of_study"), s?.str("dormitory"), s?.str("photo_url"))

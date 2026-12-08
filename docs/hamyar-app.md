@@ -139,5 +139,12 @@ Hamyar build has no self-update yet.
   `CardCodesTest`), shows it as a QR code and answers NFC readers as a HCE card
   (AID `F0484D59415231`, phone unlocked). Admins with the `card_check` page get "check cards":
   NFC reader mode or the camera, `POST /v1/card/check`, photo shown to compare.
+- **Dorm guest pass** (Hamyar repo `worker/src/routes/guest-link.ts`): an approved guest gets a
+  link by Bale Safir (`https://<slug>.hamyared.ir/guest/<id>.<sig>`). Its page's «add to the Hamyar
+  app» opens `hamyarpass://add?u=<link>`; the app fetches `<link>/pass.json` and keeps it
+  (`hamyar/GuestPasses.kt`, no Hamyar login needed; the login screen links to it). A phone without
+  a student card answers the same NFC AID with the pass's `HYG1.<slug>.<id>.<sig>` while it is
+  valid today; the card checker reads `HYG1` codes and the pass's QR (`/guest_pass?c=`) and shows
+  the guest, the host and the last day.
 - **Classes**: `GET /v1/classes`: each class's times and attendance (present / partial /
   absent / unknown when presence is off), from the classroom's Mava nodes.

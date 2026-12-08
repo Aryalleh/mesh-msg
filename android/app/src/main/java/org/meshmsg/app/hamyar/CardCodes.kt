@@ -38,7 +38,11 @@ object CardCodes {
     /** Seconds until the code changes. */
     fun secondsLeft(nowSec: Long = System.currentTimeMillis() / 1000) = WINDOW_SEC - Math.floorMod(nowSec, WINDOW_SEC)
 
-    fun looksLikeCode(s: String) = CODE.matches(s.trim())
+    fun looksLikeCode(s: String) = CODE.matches(s.trim()) || isGuestPass(s)
+
+    /** A dorm guest's pass: the HYG1 code a guest's phone answers over NFC, or the guard link its QR holds. */
+    fun isGuestPass(s: String) = s.trim().let { GuestPasses.NFC.matches(it) || GUEST_QR.matches(it) }
+    private val GUEST_QR = Regex("""^https://[a-z0-9-]{1,40}-admin\.[a-z0-9.-]+/guest_pass\?c=\d{1,12}\.[A-Za-z0-9_-]{22}$""")
 
     /** ISO 7816 SELECT by AID: 00 A4 04 00 Lc AID (Le). */
     fun selectApdu(): ByteArray = byteArrayOf(0x00, 0xA4.toByte(), 0x04, 0x00, AID.size.toByte()) + AID + byteArrayOf(0x00)
@@ -49,10 +53,13 @@ object CardCodes {
         return lc == AID.size && apdu.copyOfRange(5, 5 + lc).contentEquals(AID)
     }
 
-    /** The card's answer: the code's ASCII bytes + 90 00, or "not found" when there is no card on this phone. */
-    fun answer(apdu: ByteArray, card: StudentCard?, nowSec: Long = System.currentTimeMillis() / 1000): ByteArray {
+    /**
+     * The card's answer: the code's ASCII bytes + 90 00, or "not found" when there is no card on this phone.
+     * [guest] gives a guest pass's code (GuestPasses) for a phone without a student card.
+     */
+    fun answer(apdu: ByteArray, card: StudentCard?, nowSec: Long = System.currentTimeMillis() / 1000, guest: () -> String? = { null }): ByteArray {
         if (!isSelectOfOurAid(apdu)) return NOT_FOUND
-        val code = card?.let { current(it, nowSec) } ?: return NOT_FOUND
+        val code = card?.let { current(it, nowSec) } ?: guest() ?: return NOT_FOUND
         return code.toByteArray(Charsets.US_ASCII) + OK
     }
 

@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Hamyar build only: the virtual student card over NFC (card emulation) and reading cards (checkers). -->
+<!-- The Hamyar build only: the virtual student card over NFC (card emulation) and reading cards (checkers),
+     and dorm guests' passes (hamyarpass: links). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
 
     <application>
+        <!-- A dorm guest's pass: the guest page's «add to the Hamyar app» opens hamyarpass://add?u=<link> (GuestPasses). -->
+        <activity android:name="org.meshmsg.app.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="hamyarpass" android:host="add" />
+            </intent-filter>
+        </activity>
         <!-- Lint (ForegroundServiceType) looks only at this flavor manifest, not the merged one, so the services that
              call startForeground() are repeated here with the same attributes as in src/main (the merger folds them). -->
         <service

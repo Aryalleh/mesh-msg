@@ -173,6 +173,9 @@ class MainActivity : ComponentActivity() {
     private val pendingAnswer = mutableStateOf<String?>(null)
     /** A meshtrip: link to show, or the trips screen to open (notifications). */
     private val pendingTripLink = mutableStateOf<String?>(null)
+    /** Hamyar: a dorm guest's pass screen is open (hamyarpass://add?u=<link>, or from the login screen). */
+    private val guestOpen = mutableStateOf(false)
+    private val guestLink = mutableStateOf<String?>(null)
     private val pendingTrips = mutableStateOf(false)
     private var afterLocation: ((Boolean) -> Unit)? = null
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -299,10 +302,14 @@ class MainActivity : ComponentActivity() {
                 val avatars by vm.avatars.collectAsStateWithLifecycle()
                 androidx.compose.runtime.CompositionLocalProvider(org.meshmsg.app.data.LocalAvatars provides avatars) {
                     val hamyarIn by hamyarLoggedIn
-                    if (BuildConfig.HAMYAR && !onboarded) {
+                    val guest by guestOpen
+                    if (BuildConfig.HAMYAR && guest) {
+                        // a guest needs no account: the pass screen comes before onboarding and login
+                        org.meshmsg.app.hamyar.GuestPassScreen(guestLink.value) { guestOpen.value = false; guestLink.value = null }
+                    } else if (BuildConfig.HAMYAR && !onboarded) {
                         HamyarOnboarding()
                     } else if (BuildConfig.HAMYAR && !hamyarIn) {
-                        org.meshmsg.app.hamyar.HamyarLogin(hamyar, onBack = { finish() }) { hamyarLoggedIn.value = true; org.meshmsg.app.hamyar.PresenceRadio.poke() }
+                        org.meshmsg.app.hamyar.HamyarLogin(hamyar, onBack = { finish() }, onGuestPasses = { guestOpen.value = true }) { hamyarLoggedIn.value = true; org.meshmsg.app.hamyar.PresenceRadio.poke() }
                     } else if (!onboarded) Onboarding() else androidx.compose.foundation.layout.Box {
                         androidx.compose.foundation.layout.Column {
                             val bar = CallBar()
@@ -340,6 +347,10 @@ class MainActivity : ComponentActivity() {
             val web = data.scheme in setOf("https", "http") && data.host == org.meshmsg.app.data.ContactLink.HOST
             if (data.scheme in setOf("meshmsg", "meshgroup") || web) pendingLink.value = org.meshmsg.app.data.ContactLink.toUri(intent.dataString.orEmpty())
             if (data.scheme == "meshtrip") pendingTripLink.value = intent.dataString
+            if (BuildConfig.HAMYAR && data.scheme == "hamyarpass") {
+                guestLink.value = data.getQueryParameter("u")?.takeIf(org.meshmsg.app.hamyar.GuestPasses::isLink)
+                guestOpen.value = true
+            }
         }
         intent.getStringExtra(EXTRA_CHAT)?.let { pendingChat.value = it }
         if (intent.getBooleanExtra(EXTRA_TRIPS, false)) pendingTrips.value = true

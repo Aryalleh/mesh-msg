@@ -2235,3 +2235,8 @@ Android "Hamyar" screen (not built). No code change in this repo.
   keeps the key). App: `GET/PUT /v1/mava/key` (`HamyarData.kt`), restore on first start (`HamyarStart`), upload/switch in
   `HamyarSync`, `MeshApp.switchIdentity`; profile text no longer says the key stays on the phone. Server side: Hamyar repo
   `worker/src/lib/mava-key.ts`. Not built locally (no Android SDK in that container); built by CI on the branch.
+- 2026-12-08 Hamyar: dorm guest pass in the app (branch `hamyar-guest-pass`, on top of `hamyar-kept-mava-key`).
+  `hamyar/GuestPasses.kt` (store + screen), `hamyarpass://add` in the hamyar flavor manifest, HCE answers a guest pass
+  when there is no student card (`CardCodes.answer(..., guest)`), the card checker accepts guest passes
+  (`CheckedStudent.guest`). Server side: Hamyar repo `lib/offish.ts` (link sent by Bale Safir). Tests in
+  `CardCodesTest.guestPass`. Not built locally (no Android SDK here); built by CI on the branch.

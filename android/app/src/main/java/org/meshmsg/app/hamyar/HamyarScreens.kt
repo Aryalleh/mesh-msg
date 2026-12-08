@@ -133,7 +133,7 @@ fun PresenceTab(api: HamyarApi, openTrip: (String) -> Unit, openClasses: () -> U
 // ------------------------------------------------------------------ login
 
 @Composable
-internal fun HamyarLogin(api: HamyarApi, onBack: () -> Unit, done: () -> Unit) {
+internal fun HamyarLogin(api: HamyarApi, onBack: () -> Unit, onGuestPasses: (() -> Unit)? = null, done: () -> Unit) {
     val scope = rememberCoroutineScope()
     var phone by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("") }
@@ -202,6 +202,11 @@ internal fun HamyarLogin(api: HamyarApi, onBack: () -> Unit, done: () -> Unit) {
                 }
             }
             Text(stringResource(R.string.hamyar_login_note), fontSize = 12.sp, color = HC.ink600, lineHeight = 20.sp, modifier = Modifier.padding(horizontal = 8.dp))
+            // a dorm guest with a pass on this phone (GuestPasses) has no Hamyar account: their pass is one tap away
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            if (onGuestPasses != null && remember { GuestPasses.all(ctx).isNotEmpty() }) {
+                BrandButton(text = "برگهٔ ورود مهمان (خوابگاه)", enabled = true, busy = false, onClick = onGuestPasses)
+            }
         }
     }
 }
