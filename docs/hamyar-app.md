@@ -124,7 +124,14 @@ Hamyar build has no self-update yet.
   network and Mava settings.
 - **Automatic Mava account**: once the core runs, the app adds the university's relay
   (`GET /v1/mava`), names the account after the student and links it with
-  `POST /v1/mava/account` signed by `Core.signHamyar` (the key never leaves the phone).
+  `POST /v1/mava/account` signed by `Core.signHamyar`.
+- **One Mava account per Hamyar account** (owner, 2026-12-08: chats are not stored, the account is):
+  the app hands Hamyar the key to keep, `Core.exportIdentity` with a random passphrase,
+  `PUT /v1/mava/key` signed by the account (Hamyar stores it encrypted). On first start after
+  login (reinstall, new phone) `HamyarStart` reads `GET /v1/mava/key` and restores it before the
+  core opens; if that start was offline, `HamyarSync` later switches to the kept account
+  (`MeshApp.switchIdentity`, the replaced key stays as `identity.replaced-<time>`). Hamyar then
+  refuses any other account for that login.
 - **Private history**: profile → Mava account: back up now with a passphrase (≥ 8 characters):
   `Core.exportHistory` → `PUT /v1/mava/backup` (sealed; Hamyar can't open it).
 - **Virtual student card** (Hamyar repo docs/student-card.md): the phone makes the 30-second

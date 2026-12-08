@@ -2231,3 +2231,7 @@ Android "Hamyar" screen (not built). No code change in this repo.
 - Merged PR #4 (Hamyar dorm row in the profile list, firmware pinned to espressif32@8.0.0); all CI green on bb9287d.
 - Released **v0.1.1-beta41** (first release with the Hamyar app since beta40). Notes in docs/release-notes/v0.1.1-beta41.*.md.
 - Next: unchanged (see "Next step").
+- 2026-12-08 Hamyar: one Mava account per Hamyar account (owner decision: chats are not stored, the account is; Hamyar
+  keeps the key). App: `GET/PUT /v1/mava/key` (`HamyarData.kt`), restore on first start (`HamyarStart`), upload/switch in
+  `HamyarSync`, `MeshApp.switchIdentity`; profile text no longer says the key stays on the phone. Server side: Hamyar repo
+  `worker/src/lib/mava-key.ts`. Not built locally (no Android SDK in that container); built by CI on the branch.

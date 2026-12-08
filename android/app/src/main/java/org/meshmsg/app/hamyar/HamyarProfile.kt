@@ -68,6 +68,8 @@ class MavaHooks(
     val exportHistory: suspend (String, java.io.File) -> Result<Unit>,
     /** Installs a downloaded history backup before the core first opens (Meshcore.restoreHistory). */
     val restoreHistory: suspend (java.io.File, String) -> Result<Unit>,
+    /** Installs the key Hamyar keeps (Meshcore.restoreIdentity) before the core first opens. */
+    val restoreKey: suspend (KeptMavaKey) -> Result<Unit>,
     val cacheDir: java.io.File,
 )
 
@@ -171,7 +173,7 @@ fun MavaAccountScreen(api: HamyarApi, hooks: MavaHooks, onBack: () -> Unit) {
                         scope.launch { hooks.link().onFailure { error = errCode(it) }; load(); busy = false }
                     }
                 }
-                Text("کلید حساب ماوا فقط روی همین گوشی ساخته و نگه داشته می‌شود؛ همیار فقط شناسهٔ آن را می‌داند.", fontSize = 12.sp, color = Hy.ink600, lineHeight = 20.sp)
+                Text("این حساب ماوای ثابت حساب همیار شماست: همیار کلید آن را رمزشده نگه می‌دارد تا با نصب دوباره یا گوشی تازه همین حساب برگردد. گفتگوها در همیار ذخیره نمی‌شوند.", fontSize = 12.sp, color = Hy.ink600, lineHeight = 20.sp)
             }
             SectionTitle("تاریخچهٔ خصوصی گفتگو")
             HyCard {
@@ -252,6 +254,9 @@ fun HamyarStart(api: HamyarApi, hooks: MavaHooks, onQuit: () -> Unit, done: () -
     var error by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
         info = runCatching { api.mava() }.getOrNull()
+        // one Hamyar account, one Mava account: bring back the account Hamyar keeps (a reinstall or a new phone).
+        // Offline now: the app starts with a new key and HamyarSync switches to the kept one later.
+        if (info?.keyKept == true) runCatching { api.mavaKey() }.getOrNull()?.let { hooks.restoreKey(it) }
         checked = true
         if (info?.backupSize == null) done()
     }

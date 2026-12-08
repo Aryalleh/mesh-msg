@@ -46,7 +46,12 @@ data class PaymentRow(val memberId: Long, val tripName: String, val price: Long?
 data class MavaInfo(
     val relay: String?, val account: String?, val historyOn: Boolean, val keepDays: Int?, val backupMaxMb: Int,
     val backupSize: Long?, val backupAt: String?,
+    /** Hamyar keeps this account's key (one Hamyar account, one Mava account; GET /v1/mava/key). */
+    val keyKept: Boolean = false,
 )
+
+/** The Mava account key Hamyar keeps: Mava's sealed identity export and its passphrase. */
+data class KeptMavaKey(val account: String, val backup: String, val passphrase: String)
 
 data class CardUse(val at: Long, val place: String?, val via: String, val result: String)
 
@@ -142,7 +147,7 @@ suspend fun HamyarApi.mava(): MavaInfo {
     return MavaInfo(
         relay = r.str("relay"), account = r.str("account"), historyOn = h.optBoolean("enabled"),
         keepDays = if (h.isNull("relay_keep_days")) null else h.optInt("relay_keep_days"), backupMaxMb = h.optInt("backup_max_mb"),
-        backupSize = b?.lng("size"), backupAt = b?.str("updated_at"),
+        backupSize = b?.lng("size"), backupAt = b?.str("updated_at"), keyKept = r.optBoolean("key_kept"),
     )
 }
 
@@ -151,6 +156,22 @@ suspend fun HamyarApi.mava(): MavaInfo {
  * Core.signHamyar("POST", "/v1/mava/account") made with the account's key, which never leaves the phone.
  */
 suspend fun HamyarApi.linkMava(signed: Map<String, String>): String = call("POST", "/v1/mava/account", JSONObject(), headers = signed).getString("account")
+
+/** The key Hamyar keeps for this login's Mava account, or null when none is kept yet (404 no_key). */
+suspend fun HamyarApi.mavaKey(): KeptMavaKey? = try {
+    val r = call("GET", "/v1/mava/key")
+    KeptMavaKey(r.getString("account"), r.getString("backup"), r.getString("passphrase"))
+} catch (e: HamyarError) {
+    if (e.code == "no_key") null else throw e
+}
+
+/**
+ * Gives Hamyar this account's key to keep (PUT /v1/mava/key): [backup] is Core.exportIdentity([passphrase]),
+ * [signed] the headers of Core.signHamyar("PUT", "/v1/mava/key").
+ */
+suspend fun HamyarApi.keepMavaKey(signed: Map<String, String>, backup: String, passphrase: String) {
+    call("PUT", "/v1/mava/key", JSONObject().put("backup", backup).put("passphrase", passphrase), headers = signed)
+}
 
 /** The account last linked from this phone, so it is linked once, not on every start. */
 var HamyarApi.linkedMava: String?

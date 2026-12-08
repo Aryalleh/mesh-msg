@@ -36,6 +36,8 @@ import org.meshmsg.app.hamyar.cachedMe
 import org.meshmsg.app.hamyar.me
 import org.meshmsg.app.hamyar.linkedMava
 import org.meshmsg.app.hamyar.linkMava
+import org.meshmsg.app.hamyar.keepMavaKey
+import org.meshmsg.app.hamyar.mavaKey
 import org.meshmsg.app.hamyar.webLink
 import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.LocationOn
@@ -117,6 +119,23 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Gives Hamyar this account's key to keep, so the login keeps this Mava account after a reinstall: Mava's own
+     * sealed export with a random passphrase, signed by the account (PUT /v1/mava/key).
+     */
+    private suspend fun keepMavaKey(): Result<Unit> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val b = vm.backend.value ?: error("Mava is starting")
+            val bytes = ByteArray(24).also { java.security.SecureRandom().nextBytes(it) }
+            val pass = android.util.Base64.encodeToString(bytes, android.util.Base64.URL_SAFE or android.util.Base64.NO_PADDING or android.util.Base64.NO_WRAP)
+            val backup = b.core.exportIdentity(pass)
+            val js = org.json.JSONObject(b.core.signHamyar("PUT", "/v1/mava/key"))
+            hamyar.keepMavaKey(js.keys().asSequence().associateWith { js.getString(it) }, backup, pass)
+        }
+    }
+
+    private var keySwitchTried = false
+
     private val mavaHooks by lazy {
         org.meshmsg.app.hamyar.MavaHooks(
             myAccount = { vm.backend.value?.myHash },
@@ -129,6 +148,12 @@ class MainActivity : ComponentActivity() {
             restoreHistory = { f, pass ->
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     runCatching { org.meshmsg.meshcore.Meshcore.restoreHistory((application as MeshApp).meshDirPath, f.absolutePath, pass, true); Unit }
+                }
+            },
+            restoreKey = { k ->
+                when (vm.restoreIdentity(k.backup, k.passphrase)) {
+                    null -> Result.success(Unit)
+                    else -> Result.failure(IllegalStateException("restore"))
                 }
             },
             cacheDir = cacheDir,
@@ -834,7 +859,17 @@ class MainActivity : ComponentActivity() {
                 vm.addRelay(org.meshmsg.app.data.Relay((me?.slug ?: "uni") + "-mava", relay)) // restarts the core; this runs again
                 return@LaunchedEffect
             }
-            if (info.account != b.myHash) linkMava()
+            if (info.keyKept && info.account != b.myHash) {
+                // Hamyar keeps another account for this login (this phone made a new key, e.g. offline at first
+                // start): switch to that one. The core restarts, so this runs again.
+                if (keySwitchTried) return@LaunchedEffect // once per start: a failed restore must not loop
+                val k = runCatching { hamyar.mavaKey() }.getOrNull() ?: return@LaunchedEffect
+                keySwitchTried = true
+                (application as MeshApp).switchIdentity(k.backup, k.passphrase)
+                return@LaunchedEffect
+            }
+            if (info.account != b.myHash && linkMava().isFailure) return@LaunchedEffect
+            if (!info.keyKept) keepMavaKey()
         }
         // the card's key is kept fresh for NFC (it answers from the cached card)
         LaunchedEffect(loggedIn) { if (loggedIn && hamyar.cachedMe?.has("card") != false) runCatching { hamyar.card() } }

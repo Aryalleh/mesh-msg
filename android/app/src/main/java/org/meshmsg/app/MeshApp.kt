@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.meshmsg.app.ble.BleMesh
 import org.meshmsg.app.data.BatteryMode
 import org.meshmsg.app.data.CoreBackend
@@ -32,6 +33,7 @@ import org.meshmsg.app.data.UpdateManager
 import org.meshmsg.app.lora.BleLoRa
 import org.meshmsg.app.lora.UsbLoRa
 import org.meshmsg.app.service.MeshService
+import org.meshmsg.meshcore.Meshcore
 import java.io.File
 
 /**
@@ -156,6 +158,25 @@ class MeshApp : Application() {
             }
             if (settings.batteryMode != BatteryMode.Off) MeshService.start(this@MeshApp) else MeshService.stop(this@MeshApp)
         }
+    }
+
+    /**
+     * Replaces the running account with a backed-up one (Hamyar: the account Hamyar keeps for this login) and
+     * reopens the core. The replaced key is kept beside it (identity.replaced-<time>), not deleted.
+     */
+    suspend fun switchIdentity(backup: String, passphrase: String): Result<Unit> {
+        restartJob?.cancel()
+        val r = lock.withLock {
+            stopLocked()
+            val r = withContext(Dispatchers.IO) { runCatching { Meshcore.restoreIdentity(meshDir.absolutePath, backup, passphrase, true); Unit } }
+            _backend.value = CoreBackend(meshDir.absolutePath, settings.coreConfig(), NetBinder(this@MeshApp)).also(::watchCalls).also(::watchTrips)
+            restartBle()
+            usb = UsbLoRa(this@MeshApp).also { it.attachIfPresent(_backend.value!!.core) }
+            attachBoardBle()
+            r
+        }
+        if (settings.batteryMode != BatteryMode.Off) MeshService.start(this@MeshApp)
+        return r
     }
 
     private fun stopLocked() {
