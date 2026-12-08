@@ -2222,4 +2222,7 @@ Android "Hamyar" screen (not built). No code change in this repo.
   university's module list has `dormlife` (opt-in, so a null list = off); opens `/dorm` through the web-link like the clinic
   row. Pairs with the hamyar repo change that adds the dorm to the student site's menus. Not built locally (no Android SDK
   in this container); CI is the check.
+- Firmware CI fix: `platform = espressif32@8.0.0` (Arduino core 3.3.12). Unpinned, CI fetched platform 9.0.0
+  (2026-11-30, Arduino core 4 / IDF 6.1 / mbedTLS 4) whenever its cache missed, and that drops `mbedtls/sha256.h`
+  (src/net.cpp:19), so `mava_handheld_s3` failed. Moving to 9.x later means porting net.cpp's SHA-256/base64 to PSA crypto.
 - Next: unchanged (see "Next step").
