@@ -2218,3 +2218,8 @@ Android "Hamyar" screen (not built). No code change in this repo.
   with the same attributes as in `src/main` (the manifest merger folds identical entries). Not built locally; CI is the check.
   If it still fails: `@SuppressLint("ForegroundServiceType")` at the three `startForeground` calls.
 - Next: unchanged (see "Next step").
+- 2026-12-08: Hamyar flavor: «خوابگاه» row in the Hamyar profile list (`hamyar/HamyarProfile.kt`), shown only when the
+  university's module list has `dormlife` (opt-in, so a null list = off); opens `/dorm` through the web-link like the clinic
+  row. Pairs with the hamyar repo change that adds the dorm to the student site's menus. Not built locally (no Android SDK
+  in this container); CI is the check.
+- Next: unchanged (see "Next step").

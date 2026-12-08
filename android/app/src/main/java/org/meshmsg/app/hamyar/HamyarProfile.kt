@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -94,6 +95,8 @@ fun HamyarProfile(api: HamyarApi, nav: HamyarNav, onBack: () -> Unit) {
                 if (m == null || m.has("surveys")) Row_(Icons.Filled.Star, "نظرسنجی‌ها", Hy.violet600, Hy.violet50) { nav.web("/surveys") }
                 if (m == null || m.has("presence")) Row_(Icons.Filled.DateRange, "کلاس‌های من و حضور", Hy.brand700, Hy.brand50, nav.openClasses)
                 if (m == null || m.has("clinic")) Row_(Icons.Filled.Favorite, "درمانگاه (نوبت‌دهی)", Hy.rose600, Hy.rose50) { nav.web("/clinic") }
+                // the dorm space is opt-in: only an explicit "dormlife" in the university's module list turns it on
+                if (m?.modules?.contains("dormlife") == true) Row_(Icons.Filled.Home, "خوابگاه", Hy.sky600, Hy.sky50) { nav.web("/dorm") }
                 Row_(Icons.Filled.Share, "کانون‌ها و انجمن‌ها", Hy.amber700, Hy.amber50) { nav.web("/clubs") }
                 if (m == null || m.has("tickets")) {
                     Row_(Icons.Filled.Email, "پشتیبانی", Hy.ink900, Hy.sand100) { nav.web("/tickets") }
